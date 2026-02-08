@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager - Organize Your Work</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+        </svg>
+        <span>TaskMaster</span>
+      </div>
+      <div class="nav-actions" id="navActions">
+        <span class="user-name" id="userName"></span>
+        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Authentication Section -->
+  <div class="auth-container" id="authContainer">
+    <div class="auth-box">
+      <h1>Welcome to TaskMaster</h1>
+      <p class="auth-subtitle">Manage your tasks efficiently</p>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <div class="form-group">
+          <label for="registerUsername">Username</label>
+          <input type="text" id="registerUsername" required placeholder="Choose a username">
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" required placeholder="Create a password (min 6 characters)">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+      </form>
+
+      <div id="authError" class="error-message"></div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <main class="main-container" id="mainContainer" style="display: none;">
+    <div class="container">
+      <!-- Stats Dashboard -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-content">
+            <h3 id="totalTasks">0</h3>
+            <p>Total Tasks</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-content">
+            <h3 id="pendingTasks">0</h3>
+            <p>Pending</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <div class="stat-content">
+            <h3 id="inProgressTasks">0</h3>
+            <p>In Progress</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <h3 id="completedTasks">0</h3>
+            <p>Completed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Management Section -->
+      <div class="content-grid">
+        <!-- Task Form -->
+        <div class="task-form-section">
+          <div class="card">
+            <h2 id="formTitle">Add New Task</h2>
+            <form id="taskForm">
+              <input type="hidden" id="taskId">
+              <div class="form-group">
+                <label for="taskTitle">Title *</label>
+                <input type="text" id="taskTitle" required maxlength="200" placeholder="Enter task title">
+              </div>
+              <div class="form-group">
+                <label for="taskDescription">Description</label>
+                <textarea id="taskDescription" rows="4" maxlength="1000" placeholder="Enter task description (optional)"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="taskStatus">Status</label>
+                <select id="taskStatus">
+                  <option value="pending">Pending</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">Add Task</button>
+                <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list-section">
+          <div class="card">
+            <div class="task-list-header">
+              <h2>Your Tasks</h2>
+              <div class="filter-group">
+                <label for="statusFilter">Filter:</label>
+                <select id="statusFilter">
+                  <option value="">All Tasks</option>
+                  <option value="pending">Pending</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+            <div id="taskList" class="task-list">
+              <!-- Tasks will be dynamically inserted here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Loading Spinner -->
+  <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+    <div class="spinner"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
